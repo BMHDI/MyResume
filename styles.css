@@ -171,3 +171,4 @@ top: 0px;
     transform: translateY(0);
   }
   
+  .projects a { color: #555; font-weight: 500; }
