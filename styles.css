@@ -32,7 +32,7 @@ body {
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 50%;
+    width: 100%;
     height: 1px;
     background-color: #ddd;
   }
@@ -55,16 +55,15 @@ body {
     font-weight: bold;
     color: #444;
   }
+  /* Two even columns; collapses to one on small screens */
   .skills, .languages, .projects {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    row-gap: 14px;
   }
   .skills div, .languages div, .projects div {
-    width: 45%;
-    margin-right: 5%;
-  }
-  .skills div:last-child, .languages div:last-child, .projects div:last-child {
-    margin-right: 0;
+    min-width: 0;
   }
   .subtitle {
     text-align: center;
@@ -172,3 +171,23 @@ top: 0px;
   }
   
   .projects a { color: #555; font-weight: 500; }
+
+  /* Links inside the resume body */
+  .container a { color: #1d4ed8; text-underline-offset: 2px; }
+  .container .contact-info a { color: #555; }
+  .projects a, .skills a, .container li, .container p {
+    overflow-wrap: anywhere; /* long URLs never widen the page */
+  }
+
+  @media (max-width: 640px) {
+    .container { margin: 70px 0 20px; padding: 20px 18px; border-radius: 0; }
+    h1 { font-size: 30px; }
+    .skills, .languages, .projects { grid-template-columns: 1fr; }
+    .floating-btn { bottom: 12px; right: 12px; padding: 10px 14px; font-size: 14px; border-radius: 12px; }
+  }
+
+  @media print {
+    .button, .floating-btn { display: none; }
+    body { background: #fff; }
+    .container { margin: 0; box-shadow: none; }
+  }
